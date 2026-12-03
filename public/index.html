@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StaffHub | Workforce Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">Staff<span>Hub</span> Admin</div>
+    <div class="badge" id="staffCountBadge">Total Staff: 0</div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <!-- Left Sidebar Form -->
+    <aside class="sidebar-card">
+      <h2>Onboard Employee</h2>
+      <form id="createStaffForm">
+        <div class="input-group">
+          <label>Employee Name</label>
+          <input type="text" id="fullName" placeholder="e.g., Priya Menon" required>
+        </div>
+
+        <div class="input-group">
+          <label>Department</label>
+          <select id="deptName" required>
+            <option value="">Choose Department</option>
+            <option value="Product">Product</option>
+            <option value="Operations">Operations</option>
+            <option value="IT Support">IT Support</option>
+            <option value="Sales">Sales</option>
+            <option value="Accounts">Accounts</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Designation / Role</label>
+          <input type="text" id="jobTitle" placeholder="e.g., Product Analyst" required>
+        </div>
+
+        <div class="input-group">
+          <label>Annual Salary (₹)</label>
+          <input type="number" id="annualSalary" placeholder="650000" min="1" required>
+        </div>
+
+        <div class="input-group">
+          <label>Joining Date</label>
+          <input type="date" id="hiredDate" required>
+        </div>
+
+        <button type="submit" class="action-btn save-btn">Save Record</button>
+      </form>
+    </aside>
+
+    <!-- Main Table Area -->
+    <main class="main-card">
+      <div id="toastMessage" class="toast hidden"></div>
+
+      <div class="toolbar">
+        <input type="text" id="filterBox" placeholder="Filter by name, department, or title...">
+        <select id="orderDropdown">
+          <option value="recent">Order: Latest Added</option>
+          <option value="alpha">Order: Name (A-Z)</option>
+          <option value="pay-desc">Order: Highest Salary</option>
+          <option value="pay-asc">Order: Lowest Salary</option>
+        </select>
+      </div>
+
+      <div id="spinner" class="spinner">Fetching records from MySQL...</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Employee</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Annual Salary</th>
+              <th>Joined</th>
+              <th>Manage</th>
+            </tr>
+          </thead>
+          <tbody id="staffGridBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Dialog -->
+  <div id="updateDialog" class="overlay hidden">
+    <div class="dialog-box">
+      <h3>Update Staff Details</h3>
+      <form id="updateStaffForm">
+        <input type="hidden" id="updId">
+        <div class="input-group">
+          <label>Employee Name</label>
+          <input type="text" id="updName" required>
+        </div>
+        <div class="input-group">
+          <label>Department</label>
+          <select id="updDept" required>
+            <option value="Product">Product</option>
+            <option value="Operations">Operations</option>
+            <option value="IT Support">IT Support</option>
+            <option value="Sales">Sales</option>
+            <option value="Accounts">Accounts</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Designation</label>
+          <input type="text" id="updTitle" required>
+        </div>
+        <div class="input-group">
+          <label>Annual Salary (₹)</label>
+          <input type="number" id="updSalary" min="1" required>
+        </div>
+        <div class="input-group">
+          <label>Joining Date</label>
+          <input type="date" id="updDate" required>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="action-btn cancel-btn" onclick="hideUpdateDialog()">Close</button>
+          <button type="submit" class="action-btn save-btn">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="removeDialog" class="overlay hidden">
+    <div class="dialog-box">
+      <h3>Delete Staff Record?</h3>
+      <p id="removePrompt" style="margin: 1rem 0; color: #4b5563;"></p>
+      <div class="dialog-footer">
+        <button type="button" class="action-btn cancel-btn" onclick="hideRemoveDialog()">Keep Record</button>
+        <button type="button" class="action-btn del-btn" id="confirmRemoveBtn">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
