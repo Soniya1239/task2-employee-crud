@@ -2,8 +2,8 @@
 
 A full-stack Employee Management System allowing users to create, view, search, sort, update, and delete employee records with persistent MySQL storage.
 
-- **GitHub Repository:https://github.com/Soniya1239/task2-employee-crud
-- - Google drive link:https://drive.google.com/drive/folders/1D9Vz9iuTb4KW-2jmriPwTvLqbQ2oOvDe?usp=drive_link
+- GitHub Repository:https://github.com/Soniya1239/task2-employee-crud
+- Google drive link:https://drive.google.com/drive/folders/1D9Vz9iuTb4KW-2jmriPwTvLqbQ2oOvDe?usp=drive_link
 
 ## Tech Stack
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript (Fetch API)
